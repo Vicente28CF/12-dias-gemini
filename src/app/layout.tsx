@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: "La Correspondencia de Santa",
   description:
     "Envía tu carta al Polo Norte y recibe una postal navideña de Santa Claus.",
+  icons: {
+    icon: "/papa-noel.ico",
+  },
 };
 
 export default function RootLayout({
