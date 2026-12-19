@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+/* --- Tipografía propia: Lora (serif de carta) + Plus Jakarta Sans (interfaz) --- */
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/lora-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/lora-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Lora";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/lora-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Lora";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/lora-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/plus-jakarta-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+/* Franja de correo aéreo: el motivo postal del proyecto */
+.airmail-border {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #b91c1c 0px,
+    #b91c1c 12px,
+    #fdf6ec 12px,
+    #fdf6ec 22px,
+    #166534 22px,
+    #166534 34px,
+    #fdf6ec 34px,
+    #fdf6ec 44px
+  );
+}
+
+/* Papel: crema con grano, para la postal y el campo de carta */
+.papel {
+  background-color: #fdf8ee;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(120, 84, 54, 0.035) 0px,
+      rgba(120, 84, 54, 0.035) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(120, 84, 54, 0.028) 0px,
+      rgba(120, 84, 54, 0.028) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(120% 90% at 50% 0%, #fffdf6 0%, #f8f0e1 60%, #f1e5d2 100%);
+}
+
+/* Papel rayado: el campo de carta se ve como una hoja para escribir a mano */
+.papel-rayado {
+  background-color: #fffdf6;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(155, 28, 28, 0.2) 27px,
+    rgba(155, 28, 28, 0.2) 28px
+  );
+  background-position: 0 11px;
+}
+
+/* Matasellos circular */
+.matasellos {
+  border: 2px solid rgba(155, 28, 28, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(155, 28, 28, 0.18);
+  color: rgba(155, 28, 28, 0.75);
+}
+
+@keyframes elf-showcase {
+  0%,
+  100% {
+    transform: scale(1) translateY(0px);
+  }
+  50% {
+    transform: scale(1.035) translateY(-4px);
+  }
+}
+
+@keyframes reparto-indeterminado {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+.animate-elf-showcase {
+  animation: elf-showcase 3.2s ease-in-out infinite;
+}
+
+/* Barra honesta: avanza y vuelve mientras el trineo está en camino.
+   Nunca se "completa" antes de que llegue la respuesta. */
+.animate-reparto {
+  animation: reparto-indeterminado 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes button-snow-fall {
+  0% {
+    background-position:
+      0px -48px,
+      24px -24px,
+      0px 0px;
+  }
+  100% {
+    background-position:
+      12px 48px,
+      -12px 72px,
+      0px 0px;
+  }
+}
+
+.btn-snow-overlay {
+  background-image: radial-gradient(
+      circle 2.5px at 20% 25%,
+      rgba(255, 255, 255, 0.85) 0%,
+      transparent 100%
+    ),
+    radial-gradient(
+      circle 2px at 75% 65%,
+      rgba(255, 255, 255, 0.75) 0%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.08) 55%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+  background-size:
+    48px 48px,
+    64px 64px,
+    100% 100%;
+  animation: button-snow-fall 2.4s linear infinite;
+}
+
+/* Imprimir solo la postal, sin el resto de la interfaz */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .postal-print,
+  .postal-print * {
+    visibility: visible;
+  }
+  .postal-print {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-elf-showcase,
+  .animate-reparto,
+  .btn-snow-overlay {
+    animation: none;
+  }
+  .animate-reparto {
+    width: 100%;
+    transform: none;
+  }
+}

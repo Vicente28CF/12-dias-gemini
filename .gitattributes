@@ -1,0 +1,14 @@
+# Normaliza el fin de línea a LF en el repo (el equipo trabaja en Windows/macOS/Linux).
+* text=auto
+
+# Binarios: nunca se tocan.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff2 binary
+*.woff binary
+*.ttf binary
+*.otf binary
+*.pdf binary
