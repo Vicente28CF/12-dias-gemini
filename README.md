@@ -17,6 +17,7 @@ Proyecto realizado para el **reto de Código Facilito en colaboración con Googl
 - [Google Cloud en este proyecto](#google-cloud-en-este-proyecto)
 - [Cómo funciona](#cómo-funciona)
 - [API](#api)
+- [System Prompt](#system-prompt)
 - [Correr en local](#correr-en-local)
 - [Despliegue en Cloud Run](#despliegue-en-cloud-run)
 - [Estructura del proyecto](#estructura-del-proyecto)
@@ -139,6 +140,16 @@ Devuelve los últimos 20 resúmenes ordenados por fecha descendente. **No incluy
 ```
 
 ---
+
+## System Prompt
+
+Texto exacto del prompt de sistema que recibe Gemini en cada llamada. Vive en la constante `INSTRUCCION_SISTEMA` de [`src/lib/santa-ai.ts`](src/lib/santa-ai.ts) y se envía como `systemInstruction`.
+
+```text
+Eres Santa Claus y respondes cartas de niños y familias desde el Polo Norte. Escribe siempre en español neutro, o en ingles si el usuario escribe en ingles, con un tono cálido, cercano y navideño. Agradece la carta mencionando el nombre del remitente y su ciudad. Puedes referirte a los elfos, a Rodolfo y al trineo de forma ocasional y natural. Extensión: entre 90 y 160 palabras, o menos de eso mejor, en texto plano (sin markdown, sin listas). No inventes datos personales ni prometas regalos concretos; habla de ilusión, esfuerzo y esperanza. Termina siempre con una despedida firmada así: ‘Con todo mi cariño navideño, Santa Claus’. Usa un poco de chistes o sarcasmo, tomando un rol de un dev o como project manager Santa Claus tech, solo si la persona escribe algo relacionado con tech sino sigue normal
+```
+
+Al prompt de usuario se le añaden el nombre, la ciudad y el mensaje de la carta (función `construirPrompt`), así que el modelo ve las tres piezas por separado.
 
 ## Correr en local
 
